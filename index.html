@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestCopilot · 对话即测试，AI 驱动的工业自动化测试平台</title>
+<meta name="description" content="TestCopilot 接入硬件与 DBC，用自然语言直接生成测试用例、可视化编排流程图并直驱设备执行，实时拿到判定看板与报告。插件与 Skill 双重可扩展。">
+<meta name="theme-color" content="#0284C7">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TestCopilot · 对话即测试">
+<meta property="og:description" content="AI 驱动的工业自动化测试平台：硬件直驱、对话生成用例、插件与 Skill 双重可扩展。">
+<meta property="og:image" content="assets/screenshots/ai-assistant.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230284C7'/%3E%3Cpath d='M9 16.4l4 4 9.2-9.2' stroke='white' stroke-width='2.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ============================ 顶部导航 ============================ -->
+<header class="site-header" id="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" data-home>
+      <svg class="brand-mark" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="28" height="28" rx="8" fill="#0284C7"/>
+        <path d="M9 15.4L13 19.4L21.2 10.8" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">TestCopilot</span>
+      <span class="brand-chip">v2.3.6</span>
+    </a>
+
+    <nav class="nav" aria-label="主导航">
+      <a href="#workflow">核心工作流</a>
+      <a href="#ecosystem">插件与 Skill 生态</a>
+      <a href="#hardware">硬件矩阵</a>
+      <a href="#docs">轻量文档</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="gh-link" href="https://github.com/JoeDlinG/TestCopilot" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M8 1a7 7 0 00-2.21 13.64c.35.06.48-.15.48-.34v-1.2c-1.95.42-2.36-.94-2.36-.94-.32-.81-.78-1.03-.78-1.03-.64-.43.05-.42.05-.42.7.05 1.07.72 1.07.72.63 1.07 1.64.76 2.04.58.06-.45.24-.76.44-.94-1.56-.18-3.2-.78-3.2-3.47 0-.77.28-1.4.73-1.89-.07-.18-.32-.9.07-1.87 0 0 .6-.19 1.96.72a6.8 6.8 0 013.57 0c1.36-.91 1.96-.72 1.96-.72.39.97.14 1.69.07 1.87.45.49.73 1.12.73 1.89 0 2.7-1.64 3.29-3.2 3.46.25.22.47.64.47 1.3v1.93c0 .19.13.41.48.34A7 7 0 008 1z" fill="#0F172A"/>
+        </svg>
+        GitHub
+      </a>
+      <a class="btn btn-primary" href="https://github.com/JoeDlinG/TestCopilot/releases" target="_blank" rel="noopener">下载 v2.3.6</a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="展开导航" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M2.5 5h13M2.5 9h13M2.5 13h13" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="#workflow">核心工作流</a>
+    <a href="#ecosystem">插件与 Skill 生态</a>
+    <a href="#hardware">硬件矩阵</a>
+    <a href="#docs">轻量文档</a>
+    <a href="https://github.com/JoeDlinG/TestCopilot/releases" target="_blank" rel="noopener">下载 v2.3.6</a>
+  </div>
+</header>
+
+<!-- ============================ 官网视图 ============================ -->
+<main id="home-view">
+  <span id="top"></span>
+
+  <!-- ---------- 首屏 ---------- -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="pill-row">
+        <span class="pill"><i class="pill-dot is-pass"></i>后端在线</span>
+        <span class="pill"><i class="pill-dot"></i>CAN / Modbus / SCPI</span>
+        <span class="pill"><i class="pill-dot is-sky"></i>插件 &amp; Skill 可扩展</span>
+      </div>
+
+      <h1>
+        对话即测试
+        <span class="line-2">AI 驱动的工业自动化测试平台</span>
+      </h1>
+
+      <p class="hero-sub">
+        接入硬件与 DBC，用自然语言直接生成测试用例、可视化编排流程图并直驱设备执行，实时拿到判定看板与报告。
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary btn-lg" href="https://github.com/JoeDlinG/TestCopilot/releases" target="_blank" rel="noopener">立即体验</a>
+        <a class="btn btn-ghost btn-lg" href="#docs" data-docs>
+          查看文档
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a class="btn btn-quiet btn-lg" href="https://github.com/JoeDlinG/TestCopilot" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+
+      <!-- 浏览器拟态窗口：AI 助手 ↔ 自定义看板 -->
+      <div class="mockup">
+        <div class="mockup-bar">
+          <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="url-bar" id="mockup-url">testcopilot.local / ai-assistant</div>
+          <div class="state-tabs" role="tablist" aria-label="首屏主视觉切换">
+            <button role="tab" aria-selected="true" data-screen="ai">AI 助手</button>
+            <button role="tab" aria-selected="false" data-screen="board">自定义看板</button>
+          </div>
+        </div>
+        <div class="mockup-screen" id="mockup-screen">
+          <img src="assets/screenshots/ai-assistant.webp" alt="TestCopilot AI 助手界面：对话生成测试用例" class="is-active" data-screen-img="ai" width="1600" height="930">
+          <img src="assets/screenshots/dashboard.webp" alt="TestCopilot 自定义测试看板：通过率与趋势曲线" data-screen-img="board" width="1600" height="930" loading="lazy">
+        </div>
+      </div>
+
+      <div class="hero-caption">
+        <span>AI 助手 · 对话生成用例 → 一键添加全部</span>
+        <span>截图来自 v2.3.6 实机</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- 端到端工作流 ---------- -->
+  <section class="section is-soft" id="workflow">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow"><span class="num">02</span><span class="rule"></span><span>端到端工作流</span></div>
+        <h2>从接入到判定，一条链路走完</h2>
+        <p class="lead">四个阶段对应软件里真实存在的四块界面，点击任意阶段查看该环节的能力与实机截图。</p>
+      </div>
+
+      <div class="step-tabs" role="tablist" aria-label="工作流阶段">
+        <button class="step-tab" role="tab" aria-selected="true" data-step="1">
+          <span class="t-num">01</span>
+          <span class="t-title">硬件与 DBC 接入</span>
+          <span class="t-sub">设备 · 插件 · DBC</span>
+        </button>
+        <button class="step-tab" role="tab" aria-selected="false" data-step="2">
+          <span class="t-num">02</span>
+          <span class="t-title">AI 对话生成用例</span>
+          <span class="t-sub">自然语言 → 用例</span>
+        </button>
+        <button class="step-tab" role="tab" aria-selected="false" data-step="3">
+          <span class="t-num">03</span>
+          <span class="t-title">流程图与并发执行</span>
+          <span class="t-sub">画布 · 多设备并行</span>
+        </button>
+        <button class="step-tab" role="tab" aria-selected="false" data-step="4">
+          <span class="t-num">04</span>
+          <span class="t-title">自定义看板与报告</span>
+          <span class="t-sub">组件拼装 · 判定</span>
+        </button>
+      </div>
+
+      <!-- 步骤 01 -->
+      <div class="step-panel" data-panel="1">
+        <div class="step-copy">
+          <span class="s-label">STEP 01 / 04</span>
+          <h3>硬件与 DBC 接入</h3>
+          <p class="s-desc">扫描 plugins/ 目录即可发现插件，一键安装后设备立刻出现在设备管理中；导入 powertrain.dbc，帧 ID 与信号自动建索引。</p>
+          <ul class="bullets">
+            <li>设备管理里新增 PeakCAN USB / Mini Gateway 100 连接实例</li>
+            <li>导入 powertrain.dbc，0x100 EngineData 等帧与信号自动索引</li>
+            <li>插件编辑器可选协议 / 设备驱动 / 数据解析 / 报告模板，生成带示例的骨架</li>
+          </ul>
+          <p class="s-caption">配图：插件中心 · 已发现插件 / 一键安装</p>
+        </div>
+        <div class="step-visual">
+          <div class="shot"><img src="assets/screenshots/plugins.webp" alt="插件中心：扫描 plugins 目录并一键安装设备插件" width="1600" height="930" loading="lazy"></div>
+          <div class="shot-meta"><span>plugins/ 已发现 8 个 · 已启用 2 个</span><span>安装 → 添加设备 → 导入 DBC</span></div>
+        </div>
+      </div>
+
+      <!-- 步骤 02 -->
+      <div class="step-panel" role="tabpanel" data-panel="2" hidden>
+        <div class="step-copy">
+          <span class="s-label">STEP 02 / 04</span>
+          <h3>AI 对话生成用例</h3>
+          <p class="s-desc">用一句中文描述测试意图，AI 直接产出结构化用例：步骤、报文、期望值、判定条件一次给全。支持追问修改与一键添加全部。</p>
+          <ul class="bullets">
+            <li>挂载 DBC 附件后，AI 能引用真实帧名、信号名与物理值换算</li>
+            <li>支持切换大模型（DeepSeek 等），也可语音输入需求</li>
+            <li>追问「把周期改成 200ms」→ 点「应用修改」原地更新，不必重来</li>
+          </ul>
+          <p class="s-caption">配图：AI 助手 · 生成结果与用例依据</p>
+        </div>
+        <div class="step-visual">
+          <div class="shot"><img src="assets/screenshots/ai-generate.webp" alt="AI 助手生成测试用例结果与用例依据" width="1320" height="900" loading="lazy"></div>
+          <div class="shot-meta"><span>附件：powertrain.dbc · 已识别 12 帧</span><span>追问 → 应用修改 → 一键添加全部</span></div>
+        </div>
+      </div>
+
+      <!-- 步骤 03 -->
+      <div class="step-panel" role="tabpanel" data-panel="3" hidden>
+        <div class="step-copy">
+          <span class="s-label">STEP 03 / 04</span>
+          <h3>流程图与并发执行</h3>
+          <p class="s-desc">用例可在节点画布上二次编排：初始化、操作、判断、循环、延时、结束，串成完整时序后一键生成可执行代码。</p>
+          <ul class="bullets">
+            <li>节点参数直接引用 DBC 信号，不必手写报文拼接</li>
+            <li>执行管理器支持多设备并行，失败策略可选「中止全部 / 继续执行」</li>
+            <li>执行前按「计划循环 × 并发数」折算预计耗时，先判断这轮要跑多久</li>
+          </ul>
+          <p class="s-caption">配图：测试用例流程图 · 节点画布与生成代码</p>
+        </div>
+        <div class="step-visual">
+          <div class="shot"><img src="assets/screenshots/flow-editor.webp" alt="测试用例流程图编辑器：节点画布与连线" width="1600" height="930" loading="lazy"></div>
+          <div class="shot-meta"><span>节点：初始化 / 操作 / 判断 / 循环 / 延时 / 结束</span><span>画布 → 生成代码 → 执行</span></div>
+        </div>
+      </div>
+
+      <!-- 步骤 04 -->
+      <div class="step-panel" role="tabpanel" data-panel="4" hidden>
+        <div class="step-copy">
+          <span class="s-label">STEP 04 / 04</span>
+          <h3>自定义测试看板与报告</h3>
+          <p class="s-desc">看板组件自由拼装：通过率、执行统计、解析值趋势曲线。趋势图自动标红 FAIL 采样点，长稳测试也能一屏看完。</p>
+          <ul class="bullets">
+            <li>组件拖拽布局，同一份数据可拼成日常巡检视图或长稳大屏</li>
+            <li>解析值趋势自动标记失败采样，不用逐条翻日志</li>
+            <li>判定汇总与执行统计可导出，直接进测试报告</li>
+          </ul>
+          <p class="s-caption">配图：自定义测试看板 · 组件拼装与趋势曲线</p>
+        </div>
+        <div class="step-visual">
+          <div class="shot"><img src="assets/screenshots/dashboard.webp" alt="自定义测试看板：通过率、执行统计与趋势曲线" width="1600" height="930" loading="lazy"></div>
+          <div class="shot-meta"><span>组件：通过率 / 执行统计 / 趋势曲线</span><span>长稳视图 · FAIL 采样标红</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- 执行与监控 ---------- -->
+  <section class="section" id="execution">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow"><span class="num">03</span><span class="rule"></span><span>执行与监控</span></div>
+        <h2>执行不是黑盒，收发报文逐帧可见</h2>
+        <p class="lead">执行页把计划配置、实时通信监控与判定统计放在同一屏。多台设备并行下发时，每个通道的收发记录各自独立。</p>
+      </div>
+
+      <div class="exec-hero">
+        <div class="shot"><img src="assets/screenshots/exec-monitor.webp" alt="测试执行页：实时通信监控 A/B 双终端与通过率统计" width="1600" height="930" loading="lazy"></div>
+        <p class="cap"><b>实时通信监控</b> · 左侧 A/B 双终端分别对应两台设备的收发流，右侧同步累计总数、通过、失败与通过率。下方的计划配置决定并行台数与失败策略。</p>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat">
+          <div class="k">并发通道</div>
+          <div class="v">最大并行 4<small>台设备</small></div>
+        </div>
+        <div class="stat">
+          <div class="k">失败策略</div>
+          <div class="v">中止全部<small>可切继续</small></div>
+        </div>
+        <div class="stat">
+          <div class="k">执行前校验</div>
+          <div class="v">约 1.8 秒<small>2 次迭代 × 2 台</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- 双重可扩展生态 ---------- -->
+  <section class="section is-dark" id="ecosystem">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow"><span class="num">04</span><span class="rule"></span><span>双重可扩展生态</span></div>
+        <h2>不被内置设备锁死，也不被固定 Prompt 锁死</h2>
+        <p class="lead">两条扩展路径：写一个 Python 插件接入任意协议，写一个 Skill 约束 AI 的生成规范。两者都不需要改动平台代码。</p>
+      </div>
+
+      <div class="eco-switch" role="tablist" aria-label="生态类型">
+        <button role="tab" aria-selected="true" data-eco="plugin">硬件与协议插件</button>
+        <button role="tab" aria-selected="false" data-eco="skill">AI Skill 扩展</button>
+      </div>
+
+      <!-- 生态 A：插件 -->
+      <div class="eco-body" data-eco-panel="plugin">
+        <div class="eco-copy">
+          <span class="base">BaseProtocolPlugin</span>
+          <h3>继承一个基类，实现 4 个方法</h3>
+          <p>四个方法即插即用。放进 plugins/ 目录，在插件中心扫描即可安装，无需重新编译平台。</p>
+          <div class="methods">
+            <div class="method"><code>connect</code><span>打开通道，校验波特率与设备参数</span></div>
+            <div class="method"><code>disconnect</code><span>释放通道，避免下次连接重复初始化</span></div>
+            <div class="method"><code>send</code><span>下发原始字节，由平台负责重试与记录</span></div>
+            <div class="method"><code>receive</code><span>取回报文，主从协议可返回 None</span></div>
+          </div>
+          <p class="eco-note">插件编辑器模板：协议 / 设备驱动 / 数据解析 / 报告模板</p>
+        </div>
+
+        <div class="code-card">
+          <div class="code-head"><span>plugins/my_can_plugin.py</span><span class="lang">Python 3.13</span></div>
+          <div class="code-body">
+<pre><span class="c"># plugins/my_can_plugin.py</span>
+<span class="k">from</span> app.plugins.base <span class="k">import</span> BaseProtocolPlugin
+
+
+<span class="k">class</span> <span class="f">MyCanPlugin</span>(BaseProtocolPlugin):
+    protocol_name = <span class="s">"my_can"</span>
+
+    <span class="k">def</span> <span class="f">connect</span>(self, config: dict) -&gt; bool:
+        <span class="c"># config: {"channel": "PCAN_USBBUS1", "bitrate": 500000}</span>
+        ...
+        <span class="k">return</span> <span class="n">True</span>
+
+    <span class="k">def</span> <span class="f">disconnect</span>(self) -&gt; None:
+        ...
+
+    <span class="k">def</span> <span class="f">send</span>(self, payload: bytes) -&gt; bool:
+        ...
+
+    <span class="k">def</span> <span class="f">receive</span>(self, timeout: float = 0.1) -&gt; bytes | None:
+        <span class="c"># 主从协议（如 Modbus）没有主动上报，返回 None</span>
+        <span class="k">return</span> <span class="n">None</span></pre>
+          </div>
+          <div class="code-foot"><span>放入 plugins/ → 插件中心「扫描」→ 一键安装</span></div>
+        </div>
+      </div>
+
+      <!-- 生态 B：Skill -->
+      <div class="eco-body" data-eco-panel="skill" hidden>
+        <div class="eco-copy">
+          <span class="base">Skill 编辑器</span>
+          <h3>让 AI 按团队规范产出</h3>
+          <p>在软件内编写、导入或修改 Skill，定义用例命名、边界条件检查与输出格式。启用后生成的用例直接符合团队工程标准，不需要再人工改写。</p>
+          <p class="eco-note">对话栏底部按需勾选，多个 Skill 可叠加生效</p>
+        </div>
+
+        <div class="skill-grid">
+          <div class="skill-card">
+            <span class="kicker">SKILL.md</span>
+            <h4>一个 Skill 只定义一件事</h4>
+            <p>在 Skill 编辑器里编写、导入或修改，定义团队自己的工程规范：</p>
+            <ul>
+              <li>用例命名规范（前缀、编号、场景后缀）</li>
+              <li>边界条件检查（枚举校验、周期稳定性）</li>
+              <li>输出格式（判定字段、报告字段顺序）</li>
+            </ul>
+          </div>
+          <div class="skill-card">
+            <span class="kicker">对话栏底部</span>
+            <h4>按需勾选，多个 Skill 可叠加</h4>
+            <div class="chips">
+              <span class="chip">用例命名规范</span>
+              <span class="chip">枚举校验</span>
+              <span class="chip">周期稳定性</span>
+            </div>
+            <p>启用后，AI 生成的用例自动带上编号、前置条件与判定字段，不必逐条手改。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- 硬件矩阵 ---------- -->
+  <section class="section" id="hardware">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow"><span class="num">05</span><span class="rule"></span><span>已内置硬件矩阵</span></div>
+        <h2>装好插件就能用，不用为每台仪器写适配层</h2>
+      </div>
+
+      <div class="hw-grid">
+        <div class="hw-card">
+          <div class="group">总线与网关</div>
+          <ul>
+            <li>PeakCAN USB</li>
+            <li>PCAN-USB FD</li>
+            <li>Mini Gateway 100</li>
+            <li>Modbus RTU</li>
+          </ul>
+        </div>
+        <div class="hw-card">
+          <div class="group">程控直流电源</div>
+          <ul>
+            <li>Chroma 62000P</li>
+            <li>ITECH 艾德克斯</li>
+            <li>Keysight 是德科技</li>
+            <li>TDK-Lambda GENESYS+</li>
+          </ul>
+        </div>
+        <div class="hw-card">
+          <div class="group">测试仪器</div>
+          <ul>
+            <li>RIGOL 示波器</li>
+            <li>SCPI 通用仪器</li>
+            <li>串口 / USB 转串口</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="hw-note">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.6" stroke="#0284C7" stroke-width="1.4"/>
+          <path d="M8 7.2v4M8 5.1v.2" stroke="#0284C7" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        清单之外：继承 BaseProtocolPlugin 写一个插件即可接入自有设备，平台本身不需要改动。
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- 最终 CTA ---------- -->
+  <section class="cta-section">
+    <div class="wrap">
+      <div class="cta-panel">
+        <span class="eyebrow">GET STARTED</span>
+        <h2>现在就把第一台设备接进来</h2>
+        <p>下载安装包，5 分钟内完成从设备接入到第一条用例执行。</p>
+        <div class="cta-row" style="margin-top:6px">
+          <a class="btn btn-on-dark btn-lg" href="https://github.com/JoeDlinG/TestCopilot/releases" target="_blank" rel="noopener">下载 v2.3.6</a>
+          <a class="btn btn-outline-dark btn-lg" href="#docs" data-docs>阅读快速上手</a>
+        </div>
+        <span class="note">Windows 10 / 11 · 安装包内置运行时 · 无需预装 Python</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================ 文档视图 ============================ -->
+<div class="docs-view" id="docs-view" hidden>
+  <div class="docs-toolbar">
+    <div class="wrap docs-toolbar-inner">
+      <label class="search-box">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <circle cx="6.2" cy="6.2" r="4.4" stroke="#94A3B8" stroke-width="1.5"/>
+          <path d="M9.6 9.6L12.4 12.4" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <input type="search" id="doc-search" placeholder="过滤章节与关键词…" aria-label="过滤章节">
+      </label>
+      <div style="display:flex;align-items:center;gap:20px">
+        <span class="docs-meta">5 章 · 18 节 · 更新于 2026-12</span>
+        <a class="docs-back" href="#top" data-home style="font-size:13px;color:#475569">返回官网首页</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="docs-body">
+      <aside class="docs-side">
+        <details class="toc-wrap" id="toc-wrap" open>
+          <summary class="toc-label">目录 / CONTENTS</summary>
+          <nav class="toc" id="toc">
+          <div class="toc-group" data-group="1">
+            <button data-chapter="1" aria-current="true" data-keywords="快速上手 环境检查 插件 dbc 首条用例 quick start">01&nbsp;&nbsp;快速上手</button>
+            <div class="subs">
+              <button data-anchor="c1-s1">环境检查</button>
+              <button data-anchor="c1-s2">启用设备插件</button>
+              <button data-anchor="c1-s3">导入 DBC 与首条用例</button>
+            </div>
+          </div>
+          <div class="toc-group" data-group="2">
+            <button data-chapter="2" data-keywords="ai 助手 dbc 指南 附件 多轮 项目记忆 模型">02&nbsp;&nbsp;AI 助手与 DBC 使用指南</button>
+            <div class="subs">
+              <button data-anchor="c2-s1">把 DBC 当附件提问</button>
+              <button data-anchor="c2-s2">多轮微调与项目记忆</button>
+              <button data-anchor="c2-s3">模型切换与语音输入</button>
+            </div>
+          </div>
+          <div class="toc-group" data-group="3">
+            <button data-chapter="3" data-keywords="插件 sdk 开发 baseprotocolplugin 调试终端 热加载 python">03&nbsp;&nbsp;自定义硬件插件开发 SDK</button>
+            <div class="subs">
+              <button data-anchor="c3-s1">目录结构与接口规范</button>
+              <button data-anchor="c3-s2">代码模板</button>
+              <button data-anchor="c3-s3">调试终端联调与热加载</button>
+            </div>
+          </div>
+          <div class="toc-group" data-group="4">
+            <button data-chapter="4" data-keywords="skill 编写 指南 规范 触发 组合">04&nbsp;&nbsp;自定义 Skill 编写指南</button>
+            <div class="subs">
+              <button data-anchor="c4-s1">Skill 的边界</button>
+              <button data-anchor="c4-s2">目录结构与示例</button>
+              <button data-anchor="c4-s3">组合多个 Skill</button>
+            </div>
+          </div>
+          <div class="toc-group" data-group="5">
+            <button data-chapter="5" data-keywords="faq 常见问题 排查 连接 超时 波特率 看板 刷新">05&nbsp;&nbsp;常见问题与稳定性排查</button>
+            <div class="subs">
+              <button data-anchor="c5-s1">连接与设备</button>
+              <button data-anchor="c5-s2">报文与解析</button>
+              <button data-anchor="c5-s3">长稳与看板</button>
+            </div>
+          </div>
+          <div class="toc-empty" id="toc-empty" hidden>没有匹配的章节，换个关键词试试。</div>
+          </nav>
+        </details>
+      </aside>
+
+      <div class="docs-main" id="docs-main">
+        <!-- 第 1 章 -->
+        <article class="chapter" data-chapter-panel="1">
+          <div class="crumb">文档 / 快速上手</div>
+          <h1>快速上手</h1>
+          <p class="ch-lead">从零到第一条 CAN 用例执行，大约 5 分钟。全程在软件界面里完成，不需要写代码。</p>
+          <hr>
+
+          <h2 id="c1-s1">环境检查</h2>
+          <div class="doc-step">
+            <div class="badge">01</div>
+            <div class="txt">
+              <b>确认顶部「后端在线」</b>
+              <p>状态条同时显示后端状态、已连接设备数与执行中数量，三项都可读才继续下一步。</p>
+            </div>
+          </div>
+          <div class="callout">
+            <div class="t">为什么先看顶部状态条</div>
+            <p>只有显示「后端在线」时设备与执行接口才可用。若一直离线，先检查 8000 端口是否被占用，或是否有旧版本进程仍在运行。</p>
+          </div>
+
+          <h2 id="c1-s2">启用设备插件</h2>
+          <div class="doc-step">
+            <div class="badge">02</div>
+            <div class="txt">
+              <b>插件中心 → 扫描 → 安装</b>
+              <p>扫描会读取 <code class="inline">plugins/</code> 目录，列出可用插件。以 PeakCAN USB 为例，点「安装」后插件进入已启用状态。</p>
+            </div>
+          </div>
+          <div class="doc-step">
+            <div class="badge">03</div>
+            <div class="txt">
+              <b>设备管理新增连接实例</b>
+              <p>选择刚安装的插件，填写通道（如 <code class="inline">PCAN_USBBUS1</code>）与波特率（500k / 250k），保存后设备出现在列表中。</p>
+            </div>
+          </div>
+          <div class="callout is-warn">
+            <div class="t">驱动需要单独安装</div>
+            <p>PCAN-Basic 与 USB 转串口驱动属于厂商驱动，不随安装包分发。装完驱动再插设备，否则插件扫描不到通道。</p>
+          </div>
+
+          <h2 id="c1-s3">导入 DBC 与首条用例</h2>
+          <div class="doc-step">
+            <div class="badge">04</div>
+            <div class="txt">
+              <b>导入 DBC</b>
+              <p>DBC 数据库 → 导入 <code class="inline">powertrain.dbc</code>。报文 ID、信号与物理值定义会自动建立索引，供 AI 引用。</p>
+            </div>
+          </div>
+          <div class="doc-step">
+            <div class="badge">05</div>
+            <div class="txt">
+              <b>对话生成首条用例并执行</b>
+              <p>在 AI 助手里输入「用 PCAN 发送一段循环 CAN 报文，ID 0x10，周期 200ms」，挂上 DBC 附件后发送，确认无误点「一键添加全部」即可执行。</p>
+            </div>
+          </div>
+
+          <div class="next-chapter">
+            <span>下一篇</span>
+            <a href="#" data-goto="2">02&nbsp;&nbsp;AI 助手与 DBC 使用指南 →</a>
+          </div>
+        </article>
+
+        <!-- 第 2 章 -->
+        <article class="chapter" data-chapter-panel="2" hidden>
+          <div class="crumb">文档 / AI 助手与 DBC 使用指南</div>
+          <h1>AI 助手与 DBC 使用指南</h1>
+          <p class="ch-lead">AI 助手能不能给出可执行的用例，取决于两件事：附件里有没有 DBC，提问里有没有帧名与信号名。</p>
+          <hr>
+
+          <h2 id="c2-s1">把 DBC 当附件提问</h2>
+          <p>在输入框下方挂载 DBC 文件后，AI 会先读取报文与信号定义，再生成用例。此时你可以直接使用帧名和信号名，而不是裸 ID。</p>
+          <table class="doc-table">
+            <thead>
+              <tr><th>提问方式</th><th>生成结果</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>「把 EngineData 的 EngineSpeed 设到 1500 rpm，保持 2 秒」</td>
+                <td>自动解析帧 ID、信号起始位与长度，按物理值换算后组包</td>
+              </tr>
+              <tr>
+                <td>「发 ID 0x100，数据随便填」</td>
+                <td>只能生成裸报文，无法校验信号语义，判定条件也得自己补</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="callout">
+            <div class="t">附件不是全局生效</div>
+            <p>DBC 附件只对当前会话生效。新开会话需要重新挂载，否则 AI 会退回按裸 ID 生成。</p>
+          </div>
+
+          <h2 id="c2-s2">多轮微调与项目记忆</h2>
+          <p>生成结果不满意时不必重新描述需求，直接追问差异即可。AI 会在上一版基础上修改，并给出修改点说明。</p>
+          <ul class="plain">
+            <li>「周期改成 200ms」→ 只改周期字段，其余步骤保持不变</li>
+            <li>「再加一条超时判定，超过 500ms 判 FAIL」→ 追加判定节点</li>
+            <li>「把第 3 步的期望值改成 0x02」→ 定位到具体步骤改写</li>
+          </ul>
+          <p>确认修改后点「应用修改」，用例原地更新；点「一键添加全部」则把当前结果整体写入用例库。</p>
+          <p>同一项目内的用例命名、设备选择、常用信号会被记住，下次生成时作为默认值带入。</p>
+
+          <h2 id="c2-s3">模型切换与语音输入</h2>
+          <p>对话栏顶部可切换大模型。不同模型在长上下文与代码生成上的表现不同，复杂时序建议用上下文更长的模型。</p>
+          <p>需要快速描述时可用语音输入，识别结果会先落到输入框，确认后再发送，不会直接提交。</p>
+
+          <div class="next-chapter">
+            <span>下一篇</span>
+            <a href="#" data-goto="3">03&nbsp;&nbsp;自定义硬件插件开发 SDK →</a>
+          </div>
+        </article>
+
+        <!-- 第 3 章 -->
+        <article class="chapter" data-chapter-panel="3" hidden>
+          <div class="crumb">文档 / 自定义硬件插件开发 SDK</div>
+          <h1>自定义硬件插件开发 SDK</h1>
+          <p class="ch-lead">内置清单之外的设备，用一个 Python 文件接入。平台负责调度、重试与记录，插件只负责通道本身。</p>
+          <hr>
+
+          <h2 id="c3-s1">目录结构与接口规范</h2>
+          <p>插件放在 <code class="inline">plugins/</code> 目录下，一个文件一个协议。文件名不影响识别，<code class="inline">protocol_name</code> 才是设备管理里显示的协议标识。</p>
+          <table class="doc-table">
+            <thead>
+              <tr><th>方法</th><th>签名</th><th>职责</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>connect</code></td><td><code>connect(self, config: dict) -&gt; bool</code></td><td>打开通道并校验参数，返回是否成功</td></tr>
+              <tr><td><code>disconnect</code></td><td><code>disconnect(self) -&gt; None</code></td><td>释放通道，必须可重复调用</td></tr>
+              <tr><td><code>send</code></td><td><code>send(self, payload: bytes) -&gt; bool</code></td><td>下发原始字节，不做协议封装</td></tr>
+              <tr><td><code>receive</code></td><td><code>receive(self, timeout: float = 0.1) -&gt; bytes | None</code></td><td>取回报文；主从协议无主动上报时返回 None</td></tr>
+            </tbody>
+          </table>
+
+          <h2 id="c3-s2">代码模板</h2>
+          <p>在插件编辑器里选择「协议」模板会生成带注释的骨架，也可以直接复制下面这份最小实现。</p>
+          <div class="doc-code">
+            <div class="bar"><span>plugins/my_can_plugin.py</span><span>Python 3.13</span></div>
+<pre><span class="k">from</span> app.plugins.base <span class="k">import</span> BaseProtocolPlugin
+
+
+<span class="k">class</span> <span class="f">MyCanPlugin</span>(BaseProtocolPlugin):
+    protocol_name = <span class="s">"my_can"</span>
+    display_name = <span class="s">"我的 CAN 适配器"</span>
+
+    <span class="k">def</span> <span class="f">__init__</span>(self):
+        self._handle = <span class="n">None</span>
+
+    <span class="k">def</span> <span class="f">connect</span>(self, config: dict) -&gt; bool:
+        channel = config.get(<span class="s">"channel"</span>, <span class="s">"PCAN_USBBUS1"</span>)
+        bitrate = config.get(<span class="s">"bitrate"</span>, <span class="n">500000</span>)
+        <span class="c"># 在这里初始化厂商 SDK 并打开通道</span>
+        self._handle = open_channel(channel, bitrate)
+        <span class="k">return</span> self._handle <span class="k">is not</span> <span class="n">None</span>
+
+    <span class="k">def</span> <span class="f">disconnect</span>(self) -&gt; None:
+        <span class="k">if</span> self._handle:
+            close_channel(self._handle)
+            self._handle = <span class="n">None</span>
+
+    <span class="k">def</span> <span class="f">send</span>(self, payload: bytes) -&gt; bool:
+        <span class="k">return</span> write_frame(self._handle, payload)
+
+    <span class="k">def</span> <span class="f">receive</span>(self, timeout: float = 0.1) -&gt; bytes | None:
+        <span class="k">return</span> read_frame(self._handle, timeout)</pre>
+          </div>
+
+          <h2 id="c3-s3">调试终端联调与热加载</h2>
+          <p>调试终端可以直接调用插件的 send / receive，看到原始收发字节，不必先建用例。联调通过后再写判定逻辑，效率更高。</p>
+          <div class="callout">
+            <div class="t">连接前先关旧连接</div>
+            <p>同一通道重复 Initialize 会让厂商 SDK 报错。插件里把 <code class="inline">disconnect</code> 写成可重复调用，平台在重连前会先关旧连接。</p>
+          </div>
+          <p>修改插件文件后在插件中心点「重新加载」，无需重启软件。加载失败会给出报错行号，常见原因是缺少基类导入或方法签名不一致。</p>
+
+          <div class="next-chapter">
+            <span>下一篇</span>
+            <a href="#" data-goto="4">04&nbsp;&nbsp;自定义 Skill 编写指南 →</a>
+          </div>
+        </article>
+
+        <!-- 第 4 章 -->
+        <article class="chapter" data-chapter-panel="4" hidden>
+          <div class="crumb">文档 / 自定义 Skill 编写指南</div>
+          <h1>自定义 Skill 编写指南</h1>
+          <p class="ch-lead">Skill 不教 AI 怎么测，而是约束 AI 按你们团队的写法输出。一个 Skill 只定义一件事。</p>
+          <hr>
+
+          <h2 id="c4-s1">Skill 的边界</h2>
+          <p>把 Skill 理解成「生成时的附加规范」：它规定命名、必填字段、检查项与输出顺序，不负责具体测试逻辑。测试逻辑由对话内容与 DBC 决定。</p>
+          <ul class="plain">
+            <li>适合写进 Skill：编号规则、前置条件模板、判定字段、报告字段顺序</li>
+            <li>不适合写进 Skill：具体信号取值、某一台设备的通道配置</li>
+          </ul>
+
+          <h2 id="c4-s2">目录结构与示例</h2>
+          <p>一个 Skill 就是一个目录，核心是 <code class="inline">SKILL.md</code>。开头的元信息描述触发条件，正文写具体规范。</p>
+          <div class="doc-code">
+            <div class="bar"><span>skills/case-naming/SKILL.md</span><span>Markdown</span></div>
+<pre><span class="c">---</span>
+<span class="f">name</span>: 用例命名规范
+<span class="f">description</span>: 生成或修改测试用例时，按团队规范命名并补全前置条件
+<span class="c">---</span>
+
+<span class="k"># 用例命名规范</span>
+
+- 编号：<span class="s">TC_&lt;模块&gt;_&lt;序号&gt;</span>，例如 <span class="s">TC_BMS_012</span>
+- 标题：动词开头，不超过 20 字
+- 每条用例必须包含：前置条件、步骤、期望值、判定字段
+
+<span class="k">## 判定字段</span>
+
+统一使用 <span class="s">result</span> 字段，取值 <span class="s">PASS</span> / <span class="s">FAIL</span> / <span class="s">SKIP</span>。</pre>
+          </div>
+          <div class="callout">
+            <div class="t">description 决定它会不会被用上</div>
+            <p>description 写清「什么时候用」，比写得漂亮更重要。含糊的描述会让 Skill 在无关对话里被误启用。</p>
+          </div>
+
+          <h2 id="c4-s3">组合多个 Skill</h2>
+          <p>对话栏底部可同时勾选多个 Skill。命名规范负责结构与编号，枚举校验负责取值合法性，两者叠加时不会互相覆盖，冲突以更具体的那条为准。</p>
+          <p>建议按「结构 → 校验 → 输出」三层各保留一个 Skill，不要把所有规则堆进同一个文件。</p>
+
+          <div class="next-chapter">
+            <span>下一篇</span>
+            <a href="#" data-goto="5">05&nbsp;&nbsp;常见问题与稳定性排查 →</a>
+          </div>
+        </article>
+
+        <!-- 第 5 章 -->
+        <article class="chapter" data-chapter-panel="5" hidden>
+          <div class="crumb">文档 / 常见问题与稳定性排查</div>
+          <h1>常见问题与稳定性排查</h1>
+          <p class="ch-lead">按现象查起，先确认是通道问题、解析问题还是界面问题，再动手改配置。</p>
+          <hr>
+
+          <h2 id="c5-s1">连接与设备</h2>
+          <div class="faq">
+            <h3>顶部一直显示「后端离线」</h3>
+            <p>先确认 8000 端口是否被占用。若之前装过旧版本且进程没退出，新版本会因端口冲突起不来，此时关闭旧进程或改用其他端口再启动。</p>
+          </div>
+          <div class="faq">
+            <h3>设备列表里看不到刚装的插件</h3>
+            <p>多数是厂商驱动没装或设备没插好。先在插件中心点「扫描」确认插件本身被识别，再到设备管理新增实例；插件存在但通道为空，说明驱动层没拿到设备。</p>
+          </div>
+          <div class="faq">
+            <h3>执行过程中连接被断开</h3>
+            <p>先看是否同一通道被两个实例同时占用。同一块 PCAN 通道重复初始化会失败，删掉多余实例后重连即可。</p>
+          </div>
+
+          <h2 id="c5-s2">报文与解析</h2>
+          <div class="faq">
+            <h3>CAN 报文发不出去，也没有回读</h3>
+            <p>检查波特率是否与总线一致（500k / 250k），以及终端电阻是否接好。收发都为 0 通常是物理层问题，不是插件问题。</p>
+          </div>
+          <div class="faq">
+            <h3>解析出来的数值明显不对</h3>
+            <p>先确认信号类型。纯文本数值响应用 <code class="inline">unit="text"</code> 解析，否则 <code class="inline">"1700"</code> 会被当成十六进制读成 5888。</p>
+          </div>
+
+          <h2 id="c5-s3">长稳与看板</h2>
+          <div class="faq">
+            <h3>长稳测试跑久了看板卡顿</h3>
+            <p>降低看板刷新频率，或减少单屏回看次数。趋势曲线保留的采样点越多，渲染开销越大，长时间测试建议按需切换视图而不是一直挂在大屏上。</p>
+          </div>
+          <div class="faq">
+            <h3>趋势曲线上的红点是什么</h3>
+            <p>红点是判定为 FAIL 的采样。曲线自动标注失败点，方便定位是偶发还是持续偏离。</p>
+          </div>
+
+          <div class="next-chapter">
+            <span>回到开头</span>
+            <a href="#" data-goto="1">01&nbsp;&nbsp;快速上手 →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ 页脚 ============================ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="row">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="24" height="24" rx="7" fill="#0284C7"/>
+            <path d="M8 13.4L11.4 16.8L18.4 9.4" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="name">TestCopilot</span>
+        </div>
+        <p>硬件直驱 · AI 生成 · 双扩展<br>工业自动化测试平台</p>
+      </div>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <span class="title">产品</span>
+          <a href="#workflow">核心工作流</a>
+          <a href="#ecosystem">插件与 Skill 生态</a>
+          <a href="#hardware">硬件矩阵</a>
+          <a href="#execution">执行与监控</a>
+        </div>
+        <div class="footer-col">
+          <span class="title">文档</span>
+          <a href="#docs" data-docs>快速上手</a>
+          <a href="#docs" data-goto="3">插件 SDK</a>
+          <a href="#docs" data-goto="4">Skill 编写指南</a>
+          <a href="#docs" data-goto="5">常见问题排查</a>
+        </div>
+        <div class="footer-col">
+          <span class="title">关于</span>
+          <a href="https://github.com/JoeDlinG/TestCopilot" target="_blank" rel="noopener">GitHub 仓库</a>
+          <a href="https://github.com/JoeDlinG/TestCopilot/releases" target="_blank" rel="noopener">更新日志</a>
+          <a href="https://github.com/JoeDlinG/TestCopilot/issues" target="_blank" rel="noopener">问题反馈</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 TestCopilot · 保留所有权利</span>
+      <span class="stack">FastAPI · React · PyInstaller</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
