@@ -156,16 +156,11 @@ p {
   flex: 0 0 auto;
 }
 
-.brand-mark {
-  width: 30px;
-  height: 30px;
+.brand-logo {
+  display: block;
+  width: 132px;
+  height: auto;
   flex: 0 0 auto;
-}
-
-.brand-name {
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: -0.2px;
 }
 
 .brand-chip {
@@ -1206,10 +1201,18 @@ p {
   gap: 10px;
 }
 
-.footer-brand .name {
-  font-size: 16px;
-  font-weight: 700;
-  color: #fff;
+.footer-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.footer-logo {
+  display: block;
+  width: 170px;
+  height: auto;
 }
 
 .footer-brand p {
