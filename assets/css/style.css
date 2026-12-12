@@ -518,6 +518,34 @@ p {
   color: var(--ink-5);
 }
 
+/* ============================ 60 秒产品演示 ============================ */
+
+.video-shell {
+  max-width: 1000px;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0b1220;
+  box-shadow: 0 24px 60px -28px rgba(15, 23, 42, 0.45);
+}
+
+.video-shell video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #0b1220;
+}
+
+.video-note {
+  margin: 12px 0 0;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-5);
+}
+
 /* ============================ Section 通用 ============================ */
 
 .section {
