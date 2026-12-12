@@ -538,13 +538,45 @@ p {
   background: #0b1220;
 }
 
+.video-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
 .video-note {
-  margin: 12px 0 0;
-  text-align: center;
+  margin: 0;
   font-family: var(--mono);
   font-size: 11px;
   color: var(--ink-5);
 }
+
+.video-sound {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 11px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.video-sound:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.video-sound .sound-off { display: none; }
+.video-sound[aria-pressed="true"] .sound-wave { display: none; }
+.video-sound[aria-pressed="true"] .sound-off { display: block; }
 
 /* ============================ Section 通用 ============================ */
 

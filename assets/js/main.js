@@ -270,7 +270,63 @@
     tocEmpty.hidden = visible !== 0;
   });
 
-  /* ---------- 8. 首页区块导航高亮 ---------- */
+  /* ---------- 8. 产品演示视频：进入视口静音播放 ---------- */
+
+  var promoVideo = document.getElementById("promo-video");
+  var soundBtn = document.getElementById("promo-sound");
+
+  if (promoVideo) {
+    // 浏览器只允许静音自动播放；用户点「开启声音」后才取消静音。
+    promoVideo.muted = true;
+
+    var userUnmuted = false;
+    if (soundBtn) {
+      soundBtn.addEventListener("click", function () {
+        userUnmuted = promoVideo.muted;
+        promoVideo.muted = !userUnmuted;
+        soundBtn.setAttribute("aria-pressed", userUnmuted ? "true" : "false");
+        soundBtn.querySelector(".sound-label").textContent = userUnmuted ? "关闭声音" : "开启声音";
+        if (userUnmuted) promoVideo.play().catch(function () {});
+      });
+    }
+
+    // 用户手动操作播放器后，不再由滚动逻辑干预。
+    var userControlled = false;
+    promoVideo.addEventListener("play", function () {
+      if (!promoVideo.muted) userControlled = true;
+    });
+    soundBtn && soundBtn.addEventListener("click", function () {
+      userControlled = true;
+    });
+
+    if ("IntersectionObserver" in window) {
+      var promoObserver = new IntersectionObserver(
+        function (entries) {
+          if (isDocs()) {
+            promoVideo.pause();
+            return;
+          }
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              if (userControlled && !userUnmuted) return;
+              var p = promoVideo.play();
+              if (p && p.catch) p.catch(function () {});
+            } else {
+              promoVideo.pause();
+            }
+          });
+        },
+        { threshold: 0.35 }
+      );
+      promoObserver.observe(promoVideo);
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) promoVideo.pause();
+    });
+  }
+
+  /* ---------- 9. 首页区块导航高亮 ---------- */
 
   var sections = ["workflow", "ecosystem", "hardware"]
     .map(function (id) {
@@ -297,7 +353,7 @@
     });
   }
 
-  /* ---------- 9. 初始路由 ---------- */
+  /* ---------- 10. 初始路由 ---------- */
 
   if (isDocs()) {
     showDocs();

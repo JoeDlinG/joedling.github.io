@@ -118,12 +118,11 @@
     <div class="wrap">
       <div class="section-head">
         <div class="eyebrow"><span class="num">02</span><span class="rule"></span><span>60 秒产品演示</span></div>
-        <h2>先看一遍，再决定要不要装</h2>
         <p class="lead">从设备接入、AI 生成用例，到流程编排、自动执行与数据上屏，60 秒走完一条完整链路。</p>
       </div>
 
       <div class="video-shell">
-        <video id="promo-video" controls playsinline preload="metadata"
+        <video id="promo-video" controls playsinline preload="metadata" muted
                poster="assets/video/promo-poster.webp" width="1920" height="1080">
           <source src="assets/video/TestCopilotLab_Promo_60s.mp4" type="video/mp4">
           你的浏览器不支持视频播放，请
@@ -131,7 +130,17 @@
           观看。
         </video>
       </div>
-      <p class="video-note">含声音 · 60 秒 · 点击播放后开始加载</p>
+      <div class="video-meta">
+        <p class="video-note">滚动到此处自动静音播放 · 60 秒 · 可开启声音听讲解</p>
+        <button type="button" class="video-sound" id="promo-sound" aria-pressed="false">
+          <svg viewBox="0 0 18 18" width="16" height="16" fill="none" aria-hidden="true">
+            <path d="M3 7v4h3l4 3V4L6 7H3z" fill="currentColor"/>
+            <path class="sound-wave" d="M12.5 6.5a3.5 3.5 0 010 5M14.5 4.5a6.5 6.5 0 010 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path class="sound-off" d="M12.5 7l4 4m0-4l-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span class="sound-label">开启声音</span>
+        </button>
+      </div>
     </div>
   </section>
 
