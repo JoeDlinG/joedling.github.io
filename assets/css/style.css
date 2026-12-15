@@ -238,6 +238,51 @@ p {
   opacity: 0.7;
 }
 
+/* 语言切换 / 跳转到主要内容 / 键盘焦点 */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 28px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: var(--ink-3);
+  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+}
+
+.lang-switch:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+  background: var(--brand-soft);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: 0 0 8px 0;
+  background: var(--brand);
+  color: #fff;
+  font-size: 14px;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -1353,6 +1398,23 @@ p {
   height: 60px;
 }
 
+.docs-toolbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex: 0 0 auto;
+}
+
+.docs-back {
+  font-size: 13px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.docs-back:hover {
+  color: var(--brand);
+}
+
 .search-box {
   display: flex;
   align-items: center;
@@ -1675,6 +1737,17 @@ p {
   color: #86efac;
 }
 
+.doc-table-wrap {
+  overflow-x: auto;
+  margin: 16px 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.doc-table-wrap table.doc-table {
+  margin: 0;
+  min-width: 520px;
+}
+
 table.doc-table {
   width: 100%;
   margin: 16px 0;
@@ -1836,6 +1909,11 @@ table.doc-table code {
   .brand-chip {
     display: none;
   }
+  /* 窄屏页头只留菜单，下载与语言切换在抽屉里 */
+  .header-actions .btn,
+  .header-actions .lang-switch {
+    display: none;
+  }
   .hero h1 {
     letter-spacing: -0.6px;
   }
@@ -1898,6 +1976,16 @@ table.doc-table code {
 
 .mobile-nav a:last-child {
   border-bottom: 0;
+}
+
+/* 英文页：目录折叠按钮文案 */
+@media (max-width: 900px) {
+  html[lang="en"] .toc-wrap > summary::after {
+    content: "Open";
+  }
+  html[lang="en"] .toc-wrap[open] > summary::after {
+    content: "Close";
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

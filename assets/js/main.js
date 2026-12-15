@@ -281,11 +281,14 @@
 
     var userUnmuted = false;
     if (soundBtn) {
+      // 文案走 data 属性，中英文页共用同一份脚本
+      var labelOn = soundBtn.getAttribute("data-label-on") || "关闭声音";
+      var labelOff = soundBtn.getAttribute("data-label-off") || "开启声音";
       soundBtn.addEventListener("click", function () {
         userUnmuted = promoVideo.muted;
         promoVideo.muted = !userUnmuted;
         soundBtn.setAttribute("aria-pressed", userUnmuted ? "true" : "false");
-        soundBtn.querySelector(".sound-label").textContent = userUnmuted ? "关闭声音" : "开启声音";
+        soundBtn.querySelector(".sound-label").textContent = userUnmuted ? labelOn : labelOff;
         if (userUnmuted) promoVideo.play().catch(function () {});
       });
     }

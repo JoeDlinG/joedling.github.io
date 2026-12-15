@@ -4,16 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TestCopilot · 对话即测试，AI 驱动的工业自动化测试平台</title>
-<meta name="description" content="TestCopilot 接入硬件与 DBC，用自然语言直接生成测试用例、可视化编排流程图并直驱设备执行，实时拿到判定看板与报告。插件与 Skill 双重可扩展。">
+<meta name="description" content="TestCopilot 接入硬件与 DBC，用一句话描述测试意图，AI 直接生成结构化用例、编排流程图并驱动设备执行，实时输出判定看板与报告。插件与 Skill 双重可扩展。">
 <meta name="theme-color" content="#0284C7">
+<link rel="canonical" href="https://joedling.github.io/">
+<link rel="alternate" hreflang="zh-CN" href="https://joedling.github.io/">
+<link rel="alternate" hreflang="en" href="https://joedling.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://joedling.github.io/">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://joedling.github.io/">
 <meta property="og:title" content="TestCopilot · 对话即测试">
 <meta property="og:description" content="AI 驱动的工业自动化测试平台：硬件直驱、对话生成用例、插件与 Skill 双重可扩展。">
-<meta property="og:image" content="assets/screenshots/ai-assistant.png">
+<meta property="og:image" content="https://joedling.github.io/assets/screenshots/ai-assistant.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230284C7'/%3E%3Cpath d='M9 16.4l4 4 9.2-9.2' stroke='white' stroke-width='2.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="assets/screenshots/ai-assistant.webp" fetchpriority="high">
 <link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "TestCopilot",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "softwareVersion": "2.3.18",
+  "description": "AI 驱动的工业自动化测试平台：接入硬件与 DBC，用自然语言生成测试用例、编排流程图并直驱设备执行，实时输出判定看板与报告。",
+  "url": "https://joedling.github.io/",
+  "codeRepository": "https://github.com/JoeDlinG/TestCopilot_Public",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+}
+</script>
 </head>
 <body>
+
+<a class="skip-link" href="#home-view">跳到主要内容</a>
 
 <!-- ============================ 顶部导航 ============================ -->
 <header class="site-header" id="site-header">
@@ -25,13 +49,14 @@
 
     <nav class="nav" aria-label="主导航">
       <a href="#demo">产品演示</a>
-      <a href="#workflow">核心工作流</a>
-      <a href="#ecosystem">插件与 Skill 生态</a>
+      <a href="#workflow">工作流</a>
+      <a href="#ecosystem">插件与 Skill</a>
       <a href="#hardware">硬件矩阵</a>
-      <a href="#docs">轻量文档</a>
+      <a href="#docs">文档</a>
     </nav>
 
     <div class="header-actions">
+      <a class="lang-switch" href="en/" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
       <a class="gh-link" href="https://github.com/JoeDlinG/TestCopilot_Public" target="_blank" rel="noopener">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <path d="M8 1a7 7 0 00-2.21 13.64c.35.06.48-.15.48-.34v-1.2c-1.95.42-2.36-.94-2.36-.94-.32-.81-.78-1.03-.78-1.03-.64-.43.05-.42.05-.42.7.05 1.07.72 1.07.72.63 1.07 1.64.76 2.04.58.06-.45.24-.76.44-.94-1.56-.18-3.2-.78-3.2-3.47 0-.77.28-1.4.73-1.89-.07-.18-.32-.9.07-1.87 0 0 .6-.19 1.96.72a6.8 6.8 0 013.57 0c1.36-.91 1.96-.72 1.96-.72.39.97.14 1.69.07 1.87.45.49.73 1.12.73 1.89 0 2.7-1.64 3.29-3.2 3.46.25.22.47.64.47 1.3v1.93c0 .19.13.41.48.34A7 7 0 008 1z" fill="#0F172A"/>
@@ -39,7 +64,7 @@
         GitHub
       </a>
       <a class="btn btn-primary" href="https://joedling.github.io/downloads/AITestLab-Setup-v2.3.18.exe" target="_blank" rel="noopener">下载 v2.3.18</a>
-      <button class="menu-toggle" id="menu-toggle" aria-label="展开导航" aria-expanded="false">
+      <button class="menu-toggle" id="menu-toggle" aria-label="展开导航" aria-expanded="false" aria-controls="mobile-nav">
         <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
           <path d="M2.5 5h13M2.5 9h13M2.5 13h13" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round"/>
         </svg>
@@ -49,11 +74,12 @@
 
   <div class="mobile-nav" id="mobile-nav">
     <a href="#demo">产品演示</a>
-    <a href="#workflow">核心工作流</a>
-    <a href="#ecosystem">插件与 Skill 生态</a>
+    <a href="#workflow">工作流</a>
+    <a href="#ecosystem">插件与 Skill</a>
     <a href="#hardware">硬件矩阵</a>
-    <a href="#docs">轻量文档</a>
+    <a href="#docs">文档</a>
     <a href="https://joedling.github.io/downloads/AITestLab-Setup-v2.3.18.exe" target="_blank" rel="noopener">下载 v2.3.18</a>
+    <a href="en/" hreflang="en" lang="en">English</a>
   </div>
 </header>
 
@@ -76,7 +102,7 @@
       </h1>
 
       <p class="hero-sub">
-        接入硬件与 DBC，用自然语言直接生成测试用例、可视化编排流程图并直驱设备执行，实时拿到判定看板与报告。
+        接入硬件与 DBC，用一句话描述测试意图，AI 直接生成结构化用例、编排流程图并驱动设备执行，实时输出判定看板与报告。
       </p>
 
       <div class="cta-row">
@@ -101,8 +127,8 @@
           </div>
         </div>
         <div class="mockup-screen" id="mockup-screen">
-          <img src="assets/screenshots/ai-assistant.webp" alt="TestCopilot AI 助手界面：对话生成测试用例" class="is-active" data-screen-img="ai" width="1600" height="930">
-          <img src="assets/screenshots/dashboard.webp" alt="TestCopilot 自定义测试看板：通过率与趋势曲线" data-screen-img="board" width="1600" height="930" loading="lazy">
+          <img src="assets/screenshots/ai-assistant.webp" alt="TestCopilot AI 助手界面：对话生成测试用例" class="is-active" data-screen-img="ai" width="1600" height="930" fetchpriority="high" decoding="async">
+          <img src="assets/screenshots/dashboard.webp" alt="TestCopilot 自定义测试看板：通过率与趋势曲线" data-screen-img="board" width="1600" height="930" loading="lazy" decoding="async">
         </div>
       </div>
 
@@ -132,7 +158,8 @@
       </div>
       <div class="video-meta">
         <p class="video-note">滚动到此处自动静音播放 · 60 秒 · 可开启声音听讲解</p>
-        <button type="button" class="video-sound" id="promo-sound" aria-pressed="false">
+        <button type="button" class="video-sound" id="promo-sound" aria-pressed="false"
+                data-label-on="关闭声音" data-label-off="开启声音">
           <svg viewBox="0 0 18 18" width="16" height="16" fill="none" aria-hidden="true">
             <path d="M3 7v4h3l4 3V4L6 7H3z" fill="currentColor"/>
             <path class="sound-wave" d="M12.5 6.5a3.5 3.5 0 010 5M14.5 4.5a6.5 6.5 0 010 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
@@ -190,7 +217,7 @@
           <p class="s-caption">配图：插件中心 · 已发现插件 / 一键安装</p>
         </div>
         <div class="step-visual">
-          <div class="shot"><img src="assets/screenshots/plugins.webp" alt="插件中心：扫描 plugins 目录并一键安装设备插件" width="1600" height="930" loading="lazy"></div>
+          <div class="shot"><img src="assets/screenshots/plugins.webp" alt="插件中心：扫描 plugins 目录并一键安装设备插件" width="1600" height="930" loading="lazy" decoding="async"></div>
           <div class="shot-meta"><span>plugins/ 已发现 8 个 · 已启用 2 个</span><span>安装 → 添加设备 → 导入 DBC</span></div>
         </div>
       </div>
@@ -209,7 +236,7 @@
           <p class="s-caption">配图：AI 助手 · 生成结果与用例依据</p>
         </div>
         <div class="step-visual">
-          <div class="shot"><img src="assets/screenshots/ai-generate.webp" alt="AI 助手生成测试用例结果与用例依据" width="1320" height="900" loading="lazy"></div>
+          <div class="shot"><img src="assets/screenshots/ai-generate.webp" alt="AI 助手生成测试用例结果与用例依据" width="1320" height="900" loading="lazy" decoding="async"></div>
           <div class="shot-meta"><span>附件：powertrain.dbc · 已识别 12 帧</span><span>追问 → 应用修改 → 一键添加全部</span></div>
         </div>
       </div>
@@ -228,7 +255,7 @@
           <p class="s-caption">配图：测试用例流程图 · 节点画布与生成代码</p>
         </div>
         <div class="step-visual">
-          <div class="shot"><img src="assets/screenshots/flow-editor.webp" alt="测试用例流程图编辑器：节点画布与连线" width="1600" height="930" loading="lazy"></div>
+          <div class="shot"><img src="assets/screenshots/flow-editor.webp" alt="测试用例流程图编辑器：节点画布与连线" width="1600" height="930" loading="lazy" decoding="async"></div>
           <div class="shot-meta"><span>节点：初始化 / 操作 / 判断 / 循环 / 延时 / 结束</span><span>画布 → 生成代码 → 执行</span></div>
         </div>
       </div>
@@ -247,7 +274,7 @@
           <p class="s-caption">配图：自定义测试看板 · 组件拼装与趋势曲线</p>
         </div>
         <div class="step-visual">
-          <div class="shot"><img src="assets/screenshots/dashboard.webp" alt="自定义测试看板：通过率、执行统计与趋势曲线" width="1600" height="930" loading="lazy"></div>
+          <div class="shot"><img src="assets/screenshots/dashboard.webp" alt="自定义测试看板：通过率、执行统计与趋势曲线" width="1600" height="930" loading="lazy" decoding="async"></div>
           <div class="shot-meta"><span>组件：通过率 / 执行统计 / 趋势曲线</span><span>长稳视图 · FAIL 采样标红</span></div>
         </div>
       </div>
@@ -264,7 +291,7 @@
       </div>
 
       <div class="exec-hero">
-        <div class="shot"><img src="assets/screenshots/exec-monitor.webp" alt="测试执行页：实时通信监控 A/B 双终端与通过率统计" width="1600" height="930" loading="lazy"></div>
+        <div class="shot"><img src="assets/screenshots/exec-monitor.webp" alt="测试执行页：实时通信监控 A/B 双终端与通过率统计" width="1600" height="930" loading="lazy" decoding="async"></div>
         <p class="cap"><b>实时通信监控</b> · 左侧 A/B 双终端分别对应两台设备的收发流，右侧同步累计总数、通过、失败与通过率。下方的计划配置决定并行台数与失败策略。</p>
       </div>
 
@@ -454,7 +481,7 @@
         <input type="search" id="doc-search" placeholder="过滤章节与关键词…" aria-label="过滤章节">
       </label>
       <div style="display:flex;align-items:center;gap:20px">
-        <span class="docs-meta">5 章 · 18 节 · 更新于 2026-12</span>
+        <span class="docs-meta">5 章 · 15 节 · 更新于 2026-12</span>
         <a class="docs-back" href="#top" data-home style="font-size:13px;color:#475569">返回官网首页</a>
       </div>
     </div>
@@ -583,6 +610,7 @@
 
           <h2 id="c2-s1">把 DBC 当附件提问</h2>
           <p>在输入框下方挂载 DBC 文件后，AI 会先读取报文与信号定义，再生成用例。此时你可以直接使用帧名和信号名，而不是裸 ID。</p>
+          <div class="doc-table-wrap">
           <table class="doc-table">
             <thead>
               <tr><th>提问方式</th><th>生成结果</th></tr>
@@ -598,6 +626,7 @@
               </tr>
             </tbody>
           </table>
+          </div>
           <div class="callout">
             <div class="t">附件不是全局生效</div>
             <p>DBC 附件只对当前会话生效。新开会话需要重新挂载，否则 AI 会退回按裸 ID 生成。</p>
@@ -632,6 +661,7 @@
 
           <h2 id="c3-s1">目录结构与接口规范</h2>
           <p>插件放在 <code class="inline">plugins/</code> 目录下，一个文件一个协议。文件名不影响识别，<code class="inline">protocol_name</code> 才是设备管理里显示的协议标识。</p>
+          <div class="doc-table-wrap">
           <table class="doc-table">
             <thead>
               <tr><th>方法</th><th>签名</th><th>职责</th></tr>
@@ -643,6 +673,7 @@
               <tr><td><code>receive</code></td><td><code>receive(self, timeout: float = 0.1) -&gt; bytes | None</code></td><td>取回报文；主从协议无主动上报时返回 None</td></tr>
             </tbody>
           </table>
+          </div>
 
           <h2 id="c3-s2">代码模板</h2>
           <p>在插件编辑器里选择「协议」模板会生成带注释的骨架，也可以直接复制下面这份最小实现。</p>
@@ -804,8 +835,8 @@
       <div class="footer-cols">
         <div class="footer-col">
           <span class="title">产品</span>
-          <a href="#workflow">核心工作流</a>
-          <a href="#ecosystem">插件与 Skill 生态</a>
+          <a href="#workflow">工作流</a>
+          <a href="#ecosystem">插件与 Skill</a>
           <a href="#hardware">硬件矩阵</a>
           <a href="#execution">执行与监控</a>
         </div>
@@ -832,6 +863,6 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js" defer></script>
 </body>
 </html>
